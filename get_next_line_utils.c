@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:57:44 by dabierma          #+#    #+#             */
-/*   Updated: 2024/10/30 12:54:00 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/10/30 15:01:22 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,52 +92,4 @@ int	ft_strlen(const char *str)
 		count++;
 	}
 	return (count);
-}
-
-size_t	ft_strlcat(char *dest, const char *src, size_t size)
-{
-	size_t	index_src;
-	size_t	dest_length;
-
-	dest_length = 0;
-	index_src = 0;
-	while (dest[dest_length] != '\0' && dest_length < size)
-	{
-		dest_length++;
-	}
-	if (size <= dest_length)
-	{
-		return (dest_length + ft_strlen(src));
-	}
-	while (src[index_src] != '\0' && (dest_length + index_src < size - 1))
-	{
-		dest[dest_length + index_src] = src[index_src];
-		index_src++;
-	}
-	dest[dest_length + index_src] = '\0';
-	return (dest_length + ft_strlen(src));
-}
-
-size_t	ft_strlcpy(char *dest, const char *src, size_t size)
-{
-	size_t	index;
-	size_t	src_length;
-
-	src_length = 0;
-	index = 0;
-	while (src[src_length] != '\0')
-	{
-		src_length++;
-	}
-	if (size == 0)
-	{
-		return (src_length);
-	}
-	while (index < size -1 && src[index] != '\0')
-	{
-		dest[index] = src[index];
-		index++;
-	}
-	dest[index] = '\0';
-	return (src_length);
 }
