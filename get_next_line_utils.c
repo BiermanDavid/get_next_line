@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:57:44 by dabierma          #+#    #+#             */
-/*   Updated: 2024/10/29 13:38:12 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/10/30 12:54:00 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,112 @@ char	*ft_strchr(const char *str, int character)
 		return ((char *)(str_cast));
 	}
 	return (0);
+}
+
+char	*ft_strdup(const char *str)
+{
+	size_t	length;
+	char	*memory_block;
+	char	*source;
+	char	*dest;
+
+	length = ft_strlen(str) + 1;
+	memory_block = malloc(length);
+	source = (char *)str;
+	dest = memory_block;
+	if (memory_block == NULL)
+		return (NULL);
+	while (*source != '\0')
+	{
+		*dest = *source;
+		dest++;
+		source++;
+	}
+	*dest = '\0';
+	return (memory_block);
+}
+
+char	*ft_strjoin(const char *s1, const char *s2)
+{
+	size_t	s1_length;
+	size_t	str2_length;
+	size_t	total_length;
+	char	*result;
+
+	if (s1 == NULL || s2 == NULL)
+	{
+		return (NULL);
+	}
+	s1_length = ft_strlen(s1);
+	str2_length = ft_strlen(s2);
+	total_length = s1_length + str2_length +1;
+	result = malloc(total_length);
+	if (result == NULL)
+	{
+		return (NULL);
+	}
+	ft_strlcpy(result, s1, s1_length + 1);
+	ft_strlcat(result, s2, total_length);
+	return (result);
+}
+
+int	ft_strlen(const char *str)
+{
+	int	count;
+
+	count = 0;
+	while (*str != '\0')
+	{
+		str++;
+		count++;
+	}
+	return (count);
+}
+
+size_t	ft_strlcat(char *dest, const char *src, size_t size)
+{
+	size_t	index_src;
+	size_t	dest_length;
+
+	dest_length = 0;
+	index_src = 0;
+	while (dest[dest_length] != '\0' && dest_length < size)
+	{
+		dest_length++;
+	}
+	if (size <= dest_length)
+	{
+		return (dest_length + ft_strlen(src));
+	}
+	while (src[index_src] != '\0' && (dest_length + index_src < size - 1))
+	{
+		dest[dest_length + index_src] = src[index_src];
+		index_src++;
+	}
+	dest[dest_length + index_src] = '\0';
+	return (dest_length + ft_strlen(src));
+}
+
+size_t	ft_strlcpy(char *dest, const char *src, size_t size)
+{
+	size_t	index;
+	size_t	src_length;
+
+	src_length = 0;
+	index = 0;
+	while (src[src_length] != '\0')
+	{
+		src_length++;
+	}
+	if (size == 0)
+	{
+		return (src_length);
+	}
+	while (index < size -1 && src[index] != '\0')
+	{
+		dest[index] = src[index];
+		index++;
+	}
+	dest[index] = '\0';
+	return (src_length);
 }

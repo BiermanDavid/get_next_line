@@ -6,39 +6,46 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:49:33 by dabierma          #+#    #+#             */
-/*   Updated: 2024/10/29 16:42:43 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/10/30 13:04:39 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-//declare buffer as buffersize +1 for null
-void	make_list(char **list, int fd)
+char	*find_next_line(int fd, char *cache)
 {
-	int		char_read;
-	char	*new_line_pos;
-	char	*temp;
-	char	buffer[BUFFER_SIZE +1];
+	char	*position;
+	char	*line;
 
-	while ((char_read = read(fd, buffer, BUFFER_SIZE)) > 0)
-	{
-		
-	}
+	position = ft_strchr(cache, '\n');
+	line = ft_substr(position + 1);
+}
+
+char	*read_cache(int fd, char *cache)
+{
+	char	buffer[BUFFER_SIZE +1];
+	int		bytes_read;
+
+	bytes_read = read(fd, buffer, BUFFER_SIZE);
+	if (bytes_read == -1)
+		return (NULL);
+	else if (bytes_read == 0)
+		return (cache);
+	buffer[bytes_read] = '\0';
+	cache = ft_strjoin(cache, buffer);
+	if (!cache)
+		return (NULL);
+	return (cache);
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*cache;
-	char		*next_line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
-	{
-		free(next_line);
-		next_line = NULL;
 		return (NULL);
-	}
-	if (create_list(&list, fd) == NULL)
+	cache = read_cache(fd, cache);
+	if (!cache)
 		return (NULL);
-	next_line = get_line(cache);
-	return (next_line);
+	return (cache);
 }
