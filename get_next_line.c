@@ -6,27 +6,12 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:49:33 by dabierma          #+#    #+#             */
-/*   Updated: 2024/10/29 10:34:55 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/10/29 16:42:43 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	clean_list()
-{
-	
-}
-
-int	get_line(char *cache)
-{
-	char	*new_line_pos;
-	char	*line;
-
-	if (!cache)
-		return (NULL);
-	new_line_pos = ft_strchr(cache, '\n');
-	if (new_line_pos)
-}
 //declare buffer as buffersize +1 for null
 void	make_list(char **list, int fd)
 {
