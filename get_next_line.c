@@ -6,12 +6,21 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:49:33 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/01 16:27:12 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/01 17:11:31 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
+void	ft_free_buffer(char **buffer, char *free_buf)
+{
+	if (*buffer)
+	{
+		free(*buffer);
+		*buffer = NULL;
+	}
+	*buffer = free_buf;
+}
 /**
  * track remining content after the new line
  * allocate memory for remaining data
@@ -42,7 +51,23 @@ char	*ft_line(char *buffer)
 
 char	*ft_read_file(int fd, char **buffer)
 {
+	char	temp_buffer[BUFFER_SIZE + 1];
+	ssize_t	bytes_read;
 
+	if (!*buffer)
+	{
+		*buffer = (char *)malloc(1);
+		if (!buffer)
+			return (NULL);
+		(*buffer)[0] = '\0';
+	}
+	while (*buffer)
+	{
+		bytes_read = read(fd, temp_buffer, BUFFER_SIZE);
+		if (bytes_read < 0)
+		
+	}
+	
 }
 
 /**
@@ -50,6 +75,7 @@ char	*ft_read_file(int fd, char **buffer)
  * 2 Read file
  * 3 Extract current line
  * 4 Update buffer for next call 
+ * dont forget extra error checks
  */
 
 char	*get_next_line(int fd)
