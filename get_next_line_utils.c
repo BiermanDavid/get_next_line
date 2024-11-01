@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:57:44 by dabierma          #+#    #+#             */
-/*   Updated: 2024/10/30 15:01:22 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/01 16:41:57 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,50 +34,26 @@ char	*ft_strchr(const char *str, int character)
 	return (0);
 }
 
-char	*ft_strdup(const char *str)
-{
-	size_t	length;
-	char	*memory_block;
-	char	*source;
-	char	*dest;
-
-	length = ft_strlen(str) + 1;
-	memory_block = malloc(length);
-	source = (char *)str;
-	dest = memory_block;
-	if (memory_block == NULL)
-		return (NULL);
-	while (*source != '\0')
-	{
-		*dest = *source;
-		dest++;
-		source++;
-	}
-	*dest = '\0';
-	return (memory_block);
-}
-
 char	*ft_strjoin(const char *s1, const char *s2)
 {
-	size_t	s1_length;
-	size_t	str2_length;
+	size_t	s1_len;
+	size_t	s2_len;
 	size_t	total_length;
 	char	*result;
 
-	if (s1 == NULL || s2 == NULL)
-	{
-		return (NULL);
-	}
-	s1_length = ft_strlen(s1);
-	str2_length = ft_strlen(s2);
-	total_length = s1_length + str2_length +1;
-	result = malloc(total_length);
+	if (!s1)
+		s1 = "";
+	if (!s2)
+		s2 = "";
+	s1_len = ft_strlen(s1);
+	s2_len = ft_strlen(s2);
+	total_length = s1_len + s2_len +1;
+	result = (char *)malloc(total_length);
 	if (result == NULL)
-	{
 		return (NULL);
-	}
-	ft_strlcpy(result, s1, s1_length + 1);
-	ft_strlcat(result, s2, total_length);
+	ft_memcpy(result, s1, s1_len);
+	ft_memcpy(result + s1_len, s2, s2_len);
+	result[total_length - 1] = '\0';
 	return (result);
 }
 
@@ -92,4 +68,44 @@ int	ft_strlen(const char *str)
 		count++;
 	}
 	return (count);
+}
+
+void	*ft_memcpy(void *dest, const void *source, size_t number)
+{
+	unsigned char		*dest_byte;
+	const unsigned char	*source_byte;
+
+	if (dest == NULL && source == NULL)
+	{
+		return (NULL);
+	}
+	dest_byte = (unsigned char *)dest;
+	source_byte = (const unsigned char *)source;
+	while (number--)
+	{
+		*dest_byte = *source_byte;
+		dest_byte++;
+		source_byte++;
+	}
+	return (dest);
+}
+
+void	*ft_memcpy(void *dest, const void *source, size_t number)
+{
+	unsigned char		*dest_byte;
+	const unsigned char	*source_byte;
+
+	if (dest == NULL && source == NULL)
+	{
+		return (NULL);
+	}
+	dest_byte = (unsigned char *)dest;
+	source_byte = (const unsigned char *)source;
+	while (number--)
+	{
+		*dest_byte = *source_byte;
+		dest_byte++;
+		source_byte++;
+	}
+	return (dest);
 }
