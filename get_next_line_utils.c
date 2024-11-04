@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:57:44 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/01 16:41:57 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/04 12:12:37 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,10 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	result = (char *)malloc(total_length);
 	if (result == NULL)
 		return (NULL);
-	ft_memcpy(result, s1, s1_len);
-	ft_memcpy(result + s1_len, s2, s2_len);
+	if (s1_len)
+		ft_memcpy(result, s1, s1_len);
+	if (s2_len)
+		ft_memcpy(result + s1_len, s2, s2_len);
 	result[total_length - 1] = '\0';
 	return (result);
 }
@@ -90,22 +92,26 @@ void	*ft_memcpy(void *dest, const void *source, size_t number)
 	return (dest);
 }
 
-void	*ft_memcpy(void *dest, const void *source, size_t number)
+size_t	ft_strlcpy(char *dest, const char *src, size_t size)
 {
-	unsigned char		*dest_byte;
-	const unsigned char	*source_byte;
+	size_t	index;
+	size_t	src_length;
 
-	if (dest == NULL && source == NULL)
+	src_length = 0;
+	index = 0;
+	while (src[src_length] != '\0')
 	{
-		return (NULL);
+		src_length++;
 	}
-	dest_byte = (unsigned char *)dest;
-	source_byte = (const unsigned char *)source;
-	while (number--)
+	if (size == 0)
 	{
-		*dest_byte = *source_byte;
-		dest_byte++;
-		source_byte++;
+		return (src_length);
 	}
-	return (dest);
+	while (index < size -1 && src[index] != '\0')
+	{
+		dest[index] = src[index];
+		index++;
+	}
+	dest[index] = '\0';
+	return (src_length);
 }

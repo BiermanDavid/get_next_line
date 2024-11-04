@@ -6,13 +6,13 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:49:33 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/01 17:29:19 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/04 12:17:23 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void	ft_free_buffer(char **buffer, char *free_buf)
+char	*ft_free_buffer(char **buffer, char *free_buf)
 {
 	if (*buffer)
 	{
@@ -20,6 +20,7 @@ void	ft_free_buffer(char **buffer, char *free_buf)
 		*buffer = NULL;
 	}
 	*buffer = free_buf;
+	return (NULL);
 }
 /**
  * track remining content after the new line
@@ -30,7 +31,31 @@ void	ft_free_buffer(char **buffer, char *free_buf)
 
 char	*ft_next(char *buffer)
 {
+	char	*next_line;
+	int		i;
+	int		j;
 
+	i = 0;
+	j = 0;
+	while (buffer[i] && buffer[i] != '\n')
+		i++;
+	if (!buffer[i])
+	{
+		free(buffer);
+		return (NULL);
+	}
+	next_line = (char *)malloc(sizeof(char) * (ft_strlen(&buffer[i]) + 1));
+	if (!next_line)
+	{
+		free(buffer);
+		return (NULL);
+	}
+	i++;
+	while (buffer[i])
+		next_line[j++] = buffer[i++];
+	next_line[j] = '\0';
+	free(buffer);
+	return (next_line);
 }
 /** 
  * find position of \n
@@ -40,7 +65,28 @@ char	*ft_next(char *buffer)
 
 char	*ft_line(char *buffer)
 {
+	size_t	length;
+	char	*line;
 
+	length = 0;
+	while (buffer[length] && buffer[length] != '\n')
+		length++;
+	if (buffer[length] == '\n')
+		length++;
+	line = (char *)malloc(sizeof(char) * (length + 1));
+	if (!line)
+	{
+		return (NULL);
+	}
+	ft_strlcpy(line, buffer, length + 1);
+	if (buffer[length] == '\n')
+	{
+		line[length] = '\n';
+		line[length +1] = '\0';
+	}
+	else
+		line[length] = '\0';
+	return (line);
 }
 /**
  * initialize buffer if it is first call
@@ -59,10 +105,12 @@ char	*ft_read_file(int fd, char **buffer)
 	{
 		*buffer = (char *)malloc(1);
 		if (!*buffer)
-			return (NULL);
+			return (ft_free_buffer(buffer, NULL));
 		(*buffer)[0] = '\0';
 	}
 	bytes_read = read(fd, temp_buffer, BUFFER_SIZE);
+	if (bytes_read <= 0)
+		return (ft_free_buffer(buffer, NULL));
 	while (bytes_read > 0)
 	{
 		temp_buffer[bytes_read] = '\0';
@@ -72,11 +120,6 @@ char	*ft_read_file(int fd, char **buffer)
 		if (ft_strchr(temp_buffer, '\n'))
 			break ;
 		bytes_read = read(fd, temp_buffer, BUFFER_SIZE);
-	}
-	if (bytes_read < 0)
-	{
-		ft_free_buffer(buffer, NULL);
-		return (NULL);
 	}
 	return (*buffer);
 }
@@ -104,6 +147,8 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
+// #include <stdio.h>
+// #include <fcntl.h>
 // int	main(void)
 // {
 // 	int		fd;
