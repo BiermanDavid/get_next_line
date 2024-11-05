@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:47:42 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/01 17:38:04 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/05 12:21:34 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,14 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <stddef.h>
 # include <stdarg.h>
+
+typedef struct s_list
+{
+	char			*content;
+	struct s_list	*next_element;
+}				t_list;
 
 char	*get_next_line(int fd);
 void	*ft_memcpy(void *dest, const void *source, size_t number);
