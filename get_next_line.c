@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:49:33 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/06 17:56:45 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/06 19:18:17 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,12 @@ char	*ft_next(char *buffer)
 	j = 0;
 	while (buffer[i] && buffer[i] != '\n')
 		i++;
-	if (!buffer[i])
+	if (buffer[i] == '\0')
 	{
 		free(buffer);
 		return (NULL);
 	}
-	next_line = (char *)malloc(sizeof(char) * (ft_strlen(&buffer[i]) + 1));
+	next_line = (char *)malloc(sizeof(char) * (ft_strlen(buffer) - i));
 	if (!next_line)
 	{
 		free(buffer);
@@ -75,17 +75,8 @@ char	*ft_line(char *buffer)
 		length++;
 	line = (char *)malloc(sizeof(char) * (length + 1));
 	if (!line)
-	{
 		return (NULL);
-	}
 	ft_strlcpy(line, buffer, length + 1);
-	if (buffer[length] == '\n')
-	{
-		line[length] = '\n';
-		line[length +1] = '\0';
-	}
-	else
-		line[length] = '\0';
 	return (line);
 }
 /**
@@ -153,23 +144,15 @@ char	*get_next_line(int fd)
 // {
 // 	int		fd;
 // 	char	*line;
-
 // 	fd = open("text.txt", O_RDONLY);
 // 	if (fd == -1)
-// 	{
-// 		perror("No file error");
 // 		return (1);
-// 	}
-// 	line = get_next_line(fd);
-// 	while (line != NULL)
+// 	while ((line = get_next_line(fd)) != NULL)
 // 	{
 // 		printf("%s", line);
 // 		free(line);
 // 	}
 // 	if (close(fd) == -1)
-// 	{
-// 		perror("Error closing file");
 // 		return (1);
-// 	}
 // 	return (0);
 // }
