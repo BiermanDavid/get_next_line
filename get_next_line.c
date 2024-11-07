@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:49:33 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/06 19:18:17 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/06 20:33:23 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,32 +127,36 @@ char	*get_next_line(int fd)
 {
 	static char	*buffer;
 	char		*line;
+	char		*result;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = ft_read_file(fd, &buffer);
 	if (!buffer)
 		return (NULL);
-	line = ft_line(buffer);
+
+	while ((line = ft_line(buffer)) !=; m 
 	buffer = ft_next(buffer);
 	return (line);
 }
 
-// #include <stdio.h>
-// #include <fcntl.h>
-// int	main(void)
-// {
-// 	int		fd;
-// 	char	*line;
-// 	fd = open("text.txt", O_RDONLY);
-// 	if (fd == -1)
-// 		return (1);
-// 	while ((line = get_next_line(fd)) != NULL)
-// 	{
-// 		printf("%s", line);
-// 		free(line);
-// 	}
-// 	if (close(fd) == -1)
-// 		return (1);
-// 	return (0);
-// }
+#include <stdio.h>
+#include <fcntl.h>
+int	main(void)
+{
+	int		fd;
+	char	*line;
+	fd = open("text.txt", O_RDONLY);
+	if (fd == -1)
+		return (1);
+	while ((line = get_next_line(fd)) != NULL)
+	{
+		printf("%s", line);
+		free(line);
+	}
+	if (close(fd) == -1)
+		return (1);
+	return (0);
+}
+
+//exam rank 03 mini nextline

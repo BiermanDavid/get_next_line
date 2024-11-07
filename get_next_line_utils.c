@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:57:44 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/04 18:00:27 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/07 13:05:22 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,46 +72,90 @@ int	ft_strlen(const char *str)
 	return (count);
 }
 
-void	*ft_memcpy(void *dest, const void *source, size_t number)
-{
-	unsigned char		*dest_byte;
-	const unsigned char	*source_byte;
+// void	*ft_memcpy(void *dest, const void *source, size_t number)
+// {
+// 	unsigned char		*dest_byte;
+// 	const unsigned char	*source_byte;
 
-	if (dest == NULL && source == NULL)
-	{
+// 	if (dest == NULL && source == NULL)
+// 	{
+// 		return (NULL);
+// 	}
+// 	dest_byte = (unsigned char *)dest;
+// 	source_byte = (const unsigned char *)source;
+// 	while (number--)
+// 	{
+// 		*dest_byte = *source_byte;
+// 		dest_byte++;
+// 		source_byte++;
+// 	}
+// 	return (dest);
+// }
+
+// size_t	ft_strlcpy(char *dest, const char *src, size_t size)
+// {
+// 	size_t	index;
+// 	size_t	src_length;
+
+// 	src_length = 0;
+// 	index = 0;
+// 	while (src[src_length] != '\0')
+// 	{
+// 		src_length++;
+// 	}
+// 	if (size == 0)
+// 	{
+// 		return (src_length);
+// 	}
+// 	while (index < size -1 && src[index] != '\0')
+// 	{
+// 		dest[index] = src[index];
+// 		index++;
+// 	}
+// 	dest[index] = '\0';
+// 	return (src_length);
+// }
+char	*ft_strdup(const char *str)
+{
+	size_t	length;
+	char	*memory_block;
+	char	*source;
+	char	*dest;
+
+	length = ft_strlen(str) + 1;
+	memory_block = malloc(length);
+	source = (char *)str;
+	dest = memory_block;
+	if (memory_block == NULL)
 		return (NULL);
-	}
-	dest_byte = (unsigned char *)dest;
-	source_byte = (const unsigned char *)source;
-	while (number--)
+	while (*source != '\0')
 	{
-		*dest_byte = *source_byte;
-		dest_byte++;
-		source_byte++;
+		*dest = *source;
+		dest++;
+		source++;
 	}
-	return (dest);
+	*dest = '\0';
+	return (memory_block);
 }
 
-size_t	ft_strlcpy(char *dest, const char *src, size_t size)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	size_t	index;
-	size_t	src_length;
+	size_t		str;
+	size_t		remaining_str;	
+	char		*substr;
 
-	src_length = 0;
-	index = 0;
-	while (src[src_length] != '\0')
+	substr = (char *)malloc(sizeof(*s) * (len + 1));
+	if (s == 0)
+		return (NULL);
+	while (s[str])
 	{
-		src_length++;
+		if (str >= start && remaining_str < len)
+		{
+			substr[remaining_str] = substr[str];
+			remaining_str++;
+		}
+		str++;
 	}
-	if (size == 0)
-	{
-		return (src_length);
-	}
-	while (index < size -1 && src[index] != '\0')
-	{
-		dest[index] = src[index];
-		index++;
-	}
-	dest[index] = '\0';
-	return (src_length);
+	substr[remaining_str] = 0;
+	return (substr);
 }

@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:47:42 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/06 18:42:37 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/07 12:52:30 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,11 @@
 # include <stdarg.h>
 
 char	*get_next_line(int fd);
-void	*ft_memcpy(void *dest, const void *source, size_t number);
+// void	*ft_memcpy(void *dest, const void *source, size_t number);
 char	*ft_strjoin(const char *s1, const char *s2);
 char	*ft_strchr(const char *str, int character);
 int		ft_strlen(const char *str);
-size_t	ft_strlcpy(char *dest, const char *src, size_t size);
-
+// size_t	ft_strlcpy(char *dest, const char *src, size_t size);
+char	*ft_substr
+char	*ft_strdup
 #endif
