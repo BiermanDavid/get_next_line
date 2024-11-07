@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:57:44 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/07 13:05:22 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/07 14:39:16 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,26 +36,26 @@ char	*ft_strchr(const char *str, int character)
 
 char	*ft_strjoin(const char *s1, const char *s2)
 {
-	size_t	s1_len;
-	size_t	s2_len;
-	size_t	total_length;
+	size_t	i;
+	size_t	j;
 	char	*result;
 
-	if (!s1)
-		s1 = "";
-	if (!s2)
-		s2 = "";
-	s1_len = ft_strlen(s1);
-	s2_len = ft_strlen(s2);
-	total_length = s1_len + s2_len +1;
-	result = (char *)malloc(total_length);
+	i = 0;
+	j = 0;
+	result = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (result == NULL)
 		return (NULL);
-	if (s1_len)
-		ft_memcpy(result, s1, s1_len);
-	if (s2_len)
-		ft_memcpy(result + s1_len, s2, s2_len);
-	result[total_length - 1] = '\0';
+	while (s1[i] != '\0')
+	{
+		result[i] = s1[i];
+		i++;
+	}
+	while (s2[j] != '\0')
+	{
+		result[i + j] = s2[j];
+		j++;
+	}
+	result[i + j] = '\0';
 	return (result);
 }
 
@@ -144,18 +144,21 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	size_t		remaining_str;	
 	char		*substr;
 
-	substr = (char *)malloc(sizeof(*s) * (len + 1));
-	if (s == 0)
+	if (s == NULL)
 		return (NULL);
-	while (s[str])
+	if (start >= (unsigned int)ft_strlen(s))
+		return (ft_strdup(""));
+	substr = (char *)malloc(sizeof(char) * (len + 1));
+	if (!substr)
+		return (NULL);
+	str = 0;
+	remaining_str = 0;
+	while (s[start + str] && remaining_str < len)
 	{
-		if (str >= start && remaining_str < len)
-		{
-			substr[remaining_str] = substr[str];
-			remaining_str++;
-		}
+		substr[remaining_str] = s[start + str];
+		remaining_str++;
 		str++;
 	}
-	substr[remaining_str] = 0;
+	substr[remaining_str] = '\0';
 	return (substr);
 }
