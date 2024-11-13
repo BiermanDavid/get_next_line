@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 13:47:42 by dabierma          #+#    #+#             */
-/*   Updated: 2024/11/11 18:09:05 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/11/13 13:54:06 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,6 @@ char		*ft_strchr(const char *str, int character);
 size_t		ft_strlen(const char *str);
 char		*ft_substr(char const *s, unsigned int start, size_t len);
 char		*ft_strdup(const char *str);
+void		*ft_memcpy(void *dest, const void *source, size_t number);
 
 #endif
